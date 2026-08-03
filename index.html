@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepFake Sentinel | AI Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="particles-bg" id="particles"></div>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h1>DeepFake <span>Sentinel</span></h1>
+            </div>
+            <p>Advanced Agentic AI platform for forensic image analysis. Powered by PyTorch & OpenCV.</p>
+        </header>
+
+        <main>
+            <div class="glass-card upload-section">
+                <div class="drop-zone" id="drop-zone">
+                    <i class="fa-solid fa-cloud-arrow-up icon-large"></i>
+                    <h2>Upload Image or Video for Inspection</h2>
+                    <p>Drag & Drop or <span>Click to Browse</span></p>
+                    <input type="file" id="file-input" accept="image/*,video/*" hidden>
+                </div>
+            </div>
+
+            <!-- Loader -->
+            <div class="loader-container" id="loader" style="display: none;">
+                <div class="spinner"></div>
+                <p>AI Agents are analyzing forensics...</p>
+                <div class="processing-steps">
+                    <span class="step active">Perception (OpenCV)</span>
+                    <span class="step">Inference (PyTorch)</span>
+                    <span class="step">Evaluation</span>
+                </div>
+            </div>
+
+            <!-- Result Section -->
+            <div class="glass-card result-section" id="result-section" style="display: none;">
+                <div class="grid-layout">
+                    
+                    <div class="visuals">
+                        <div class="image-wrapper">
+                            <h3>Original Upload</h3>
+                            <img id="preview-img" src="" alt="Uploaded source">
+                            <video id="preview-video" src="" controls style="display: none; width: 100%; border-radius: 8px; max-height: 250px; object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.1);"></video>
+                        </div>
+                        <div class="image-wrapper">
+                            <h3>Explainability (Heatmap)</h3>
+                            <img id="heatmap-img" src="" alt="Grad-CAM / Face ROI Heatmap">
+                        </div>
+                    </div>
+
+                    <div class="metrics">
+                        <div class="status-badge" id="final-result">FAKE ❌</div>
+                        
+                        <div class="trust-container">
+                            <div class="trust-header">
+                                <span>Trust Score</span>
+                                <span id="trust-percentage">45%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="trust-bar"></div>
+                            </div>
+                        </div>
+
+                        <div class="model-comparison">
+                            <h4>Multi-Model Ensemble Info</h4>
+                            <div class="model-row">
+                                <span>ResNet18 Confidence:</span>
+                                <span class="badge resnet" id="resnet-conf">0%</span>
+                            </div>
+                            <div class="model-row">
+                                <span>EfficientNet-B0 Confidence:</span>
+                                <span class="badge efficientnet" id="effnet-conf">0%</span>
+                            </div>
+                            <p class="explanation"><i class="fa-solid fa-circle-info"></i> The heatmap indicates the focal regions our attention mechanism utilized to make structural forensic determinations.</p>
+                        </div>
+                        
+                        <div class="model-comparison forensic-container" style="border-color: rgba(255, 165, 0, 0.4);">
+                            <h4>OpenCV Forensic Heuristics</h4>
+                            <div id="forensic-list" style="font-size: 0.9rem;">
+                                <!-- Dynamics -->
+                            </div>
+                        </div>
+                        
+                        <button class="btn-reset" onclick="resetApp()">Scan Another Media</button>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Developed with PyTorch, Flask, and OpenCV</p>
+        </footer>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
